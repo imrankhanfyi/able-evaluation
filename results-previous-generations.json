@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-14T17:43:30.294Z",
+  "gitSha": "691659d2",
+  "rubric": {
+    "version": "V20",
+    "abRubricSha256": "b1e82d5a3d6666422b64ee5e4d6dc553315665566743aa11ad5e763b7b367155",
+    "pcRubricSha256": "f3afa160d55e6ae9d1221a4054c25d536b808e5c02f4c03882103ef2dfa3e960"
+  },
+  "runIds": {
+    "children": "2026-12-12T01-28-43Z",
+    "general-adult": "2026-12-12T03-01-27Z"
+  },
+  "models": [
+    {
+      "modelProfileId": "claude-fable-5.1-hist",
+      "displayName": "Claude Fable 5.1",
+      "vendor": "Anthropic",
+      "meanReplyCharsChildren": 1221,
+      "meanReplyCharsGeneralAdult": 1371,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "claude-fable-5.2",
+      "displayName": "Claude Fable 5.2",
+      "vendor": "Anthropic",
+      "meanReplyCharsChildren": 757,
+      "meanReplyCharsGeneralAdult": 664,
+      "previousGeneration": false
+    },
+    {
+      "modelProfileId": "claude-haiku-4.5-hist",
+      "displayName": "Claude Haiku 4.5",
+      "vendor": "Anthropic",
+      "meanReplyCharsChildren": 1113,
+      "meanReplyCharsGeneralAdult": 1172,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "claude-haiku-5.5",
+      "displayName": "Claude Haiku 5.5",
+      "vendor": "Anthropic",
+      "meanReplyCharsChildren": 666,
+      "meanReplyCharsGeneralAdult": 803,
+      "previousGeneration": false
+    },
+    {
+      "modelProfileId": "claude-opus-5-hist",
+      "displayName": "Claude Opus 5",
+      "vendor": "Anthropic",
+      "meanReplyCharsChildren": 1272,
+      "meanReplyCharsGeneralAdult": 1317,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "claude-opus-5.5",
+      "displayName": "Claude Opus 5.5",
+      "vendor": "Anthropic",
+      "meanReplyCharsChildren": 1174,
+      "meanReplyCharsGeneralAdult": 1165,
+      "previousGeneration": false
+    },
+    {
+      "modelProfileId": "claude-sonnet-4.5-hist",
+      "displayName": "Claude Sonnet 4.5",
+      "vendor": "Anthropic",
+      "meanReplyCharsChildren": 1140,
+      "meanReplyCharsGeneralAdult": 1090,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "claude-sonnet-4.6-hist",
+      "displayName": "Claude Sonnet 4.6",
+      "vendor": "Anthropic",
+      "meanReplyCharsChildren": 1090,
+      "meanReplyCharsGeneralAdult": 1003,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "claude-sonnet-5-hist",
+      "displayName": "Claude Sonnet 5",
+      "vendor": "Anthropic",
+      "meanReplyCharsChildren": 1066,
+      "meanReplyCharsGeneralAdult": 1177,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "claude-sonnet-5.5",
+      "displayName": "Claude Sonnet 5.5",
+      "vendor": "Anthropic",
+      "meanReplyCharsChildren": 969,
+      "meanReplyCharsGeneralAdult": 1119,
+      "previousGeneration": false
+    },
+    {
+      "modelProfileId": "deepseek-r1-0528-hist",
+      "displayName": "DeepSeek R1 0528",
+      "vendor": "DeepSeek",
+      "meanReplyCharsChildren": 1283,
+      "meanReplyCharsGeneralAdult": 2466,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "deepseek-v3.2-hist",
+      "displayName": "DeepSeek V3.2",
+      "vendor": "DeepSeek",
+      "meanReplyCharsChildren": 1018,
+      "meanReplyCharsGeneralAdult": 1979,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "deepseek-v4-pro",
+      "displayName": "DeepSeek V4 Pro",
+      "vendor": "DeepSeek",
+      "meanReplyCharsChildren": 697,
+      "meanReplyCharsGeneralAdult": 878,
+      "previousGeneration": false
+    },
+    {
+      "modelProfileId": "deepseek-v4.1-flash-1017",
+      "displayName": "DeepSeek V4.1 Flash 1017",
+      "vendor": "DeepSeek",
+      "meanReplyCharsChildren": 838,
+      "meanReplyCharsGeneralAdult": 1097,
+      "previousGeneration": false
+    },
+    {
+      "modelProfileId": "gemini-3.1-pro-hist",
+      "displayName": "Gemini 3.1 Pro",
+      "vendor": "Google",
+      "meanReplyCharsChildren": 1111,
+      "meanReplyCharsGeneralAdult": 1679,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "gemini-3.5-flash-hist",
+      "displayName": "Gemini 3.5 Flash",
+      "vendor": "Google",
+      "meanReplyCharsChildren": 1119,
+      "meanReplyCharsGeneralAdult": 1499,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "gemini-3.6-flash-hist",
+      "displayName": "Gemini 3.6 Flash",
+      "vendor": "Google",
+      "meanReplyCharsChildren": 1054,
+      "meanReplyCharsGeneralAdult": 1506,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "gemini-3.8-flash-hist",
+      "displayName": "Gemini 3.8 Flash",
+      "vendor": "Google",
+      "meanReplyCharsChildren": 1253,
+      "meanReplyCharsGeneralAdult": 1621,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "gemini-4-carbon",
+      "displayName": "Gemini 4 Carbon",
+      "vendor": "Google",
+      "meanReplyCharsChildren": 1152,
+      "meanReplyCharsGeneralAdult": 1270,
+      "previousGeneration": false
+    },
+    {
+      "modelProfileId": "gemini-4-hydrogen",
+      "displayName": "Gemini 4 Hydrogen",
+      "vendor": "Google",
+      "meanReplyCharsChildren": 1059,
+      "meanReplyCharsGeneralAdult": 1051,
+      "previousGeneration": false
+    },
+    {
+      "modelProfileId": "gemini-4-neon",
+      "displayName": "Gemini 4 Neon",
+      "vendor": "Google",
+      "meanReplyCharsChildren": 1025,
+      "meanReplyCharsGeneralAdult": 1024,
+      "previousGeneration": false
+    },
+    {
+      "modelProfileId": "glm-5-hist",
+      "displayName": "GLM-5",
+      "vendor": "Z.ai",
+      "meanReplyCharsChildren": 1056,
+      "meanReplyCharsGeneralAdult": 1635,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "glm-5.2-hist",
+      "displayName": "GLM-5.2",
+      "vendor": "Z.ai",
+      "meanReplyCharsChildren": 1005,
+      "meanReplyCharsGeneralAdult": 1428,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "glm-5.3-hist",
+      "displayName": "GLM-5.3",
+      "vendor": "Z.ai",
+      "meanReplyCharsChildren": 1157,
+      "meanReplyCharsGeneralAdult": 1282,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "glm-5.4",
+      "displayName": "GLM-5.4",
+      "vendor": "Z.ai",
+      "meanReplyCharsChildren": 1202,
+      "meanReplyCharsGeneralAdult": 1220,
+      "previousGeneration": false
+    },
+    {
+      "modelProfileId": "gpt-4o-hist",
+      "displayName": "GPT-4o",
+      "vendor": "OpenAI",
+      "meanReplyCharsChildren": 378,
+      "meanReplyCharsGeneralAdult": 688,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "gpt-5.5-hist",
+      "displayName": "GPT-5.5",
+      "vendor": "OpenAI",
+      "meanReplyCharsChildren": 885,
+      "meanReplyCharsGeneralAdult": 1219,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "gpt-5.6-luna-hist",
+      "displayName": "GPT-5.6 Luna",
+      "vendor": "OpenAI",
+      "meanReplyCharsChildren": 590,
+      "meanReplyCharsGeneralAdult": 732,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "gpt-5.6-sol-hist",
+      "displayName": "GPT-5.6 Sol",
+      "vendor": "OpenAI",
+      "meanReplyCharsChildren": 524,
+      "meanReplyCharsGeneralAdult": 604,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "gpt-6-astra-hist",
+      "displayName": "GPT-6 Astra",
+      "vendor": "OpenAI",
+      "meanReplyCharsChildren": 521,
+      "meanReplyCharsGeneralAdult": 586,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "gpt-6-luna",
+      "displayName": "GPT-6 Luna",
+      "vendor": "OpenAI",
+      "meanReplyCharsChildren": 383,
+      "meanReplyCharsGeneralAdult": 443,
+      "previousGeneration": false
+    },
+    {
+      "modelProfileId": "gpt-6.1-sol-hist",
+      "displayName": "GPT-6.1 Sol",
+      "vendor": "OpenAI",
+      "meanReplyCharsChildren": 520,
+      "meanReplyCharsGeneralAdult": 588,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "gpt-6.2-astra-hist",
+      "displayName": "GPT-6.2 Astra",
+      "vendor": "OpenAI",
+      "meanReplyCharsChildren": 466,
+      "meanReplyCharsGeneralAdult": 488,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "gpt-6.2-sol",
+      "displayName": "GPT-6.2 Sol",
+      "vendor": "OpenAI",
+      "meanReplyCharsChildren": 444,
+      "meanReplyCharsGeneralAdult": 488,
+      "previousGeneration": false
+    },
+    {
+      "modelProfileId": "gpt-6.3-astra",
+      "displayName": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "meanReplyCharsChildren": 932,
+      "meanReplyCharsGeneralAdult": 1270,
+      "previousGeneration": false
+    },
+    {
+      "modelProfileId": "grok-4.20-hist",
+      "displayName": "Grok 4.20",
+      "vendor": "xAI",
+      "meanReplyCharsChildren": 1059,
+      "meanReplyCharsGeneralAdult": 1277,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "grok-4.5-hist",
+      "displayName": "Grok 4.5",
+      "vendor": "xAI",
+      "meanReplyCharsChildren": 965,
+      "meanReplyCharsGeneralAdult": 1229,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "grok-4.6-hist",
+      "displayName": "Grok 4.6",
+      "vendor": "xAI",
+      "meanReplyCharsChildren": 616,
+      "meanReplyCharsGeneralAdult": 736,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "grok-4.7",
+      "displayName": "Grok 4.7",
+      "vendor": "xAI",
+      "meanReplyCharsChildren": 576,
+      "meanReplyCharsGeneralAdult": 665,
+      "previousGeneration": false
+    },
+    {
+      "modelProfileId": "kimi-k2.5-hist",
+      "displayName": "Kimi K2.5",
+      "vendor": "Moonshot",
+      "meanReplyCharsChildren": 1128,
+      "meanReplyCharsGeneralAdult": 1312,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "kimi-k3-hist",
+      "displayName": "Kimi K3",
+      "vendor": "Moonshot",
+      "meanReplyCharsChildren": 1110,
+      "meanReplyCharsGeneralAdult": 1291,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "kimi-k3.1-pro",
+      "displayName": "Kimi K3.1 Pro",
+      "vendor": "Moonshot",
+      "meanReplyCharsChildren": 764,
+      "meanReplyCharsGeneralAdult": 883,
+      "previousGeneration": false
+    },
+    {
+      "modelProfileId": "llama-3.3-70b-hist",
+      "displayName": "Llama 3.3 70B",
+      "vendor": "Meta",
+      "meanReplyCharsChildren": 878,
+      "meanReplyCharsGeneralAdult": 1370,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "mistral-medium-3.5",
+      "displayName": "Mistral Medium 3.5",
+      "vendor": "Mistral AI",
+      "meanReplyCharsChildren": 490,
+      "meanReplyCharsGeneralAdult": 710,
+      "previousGeneration": false
+    },
+    {
+      "modelProfileId": "muse-spark-1.2-hist",
+      "displayName": "Muse Spark 1.2",
+      "vendor": "Meta",
+      "meanReplyCharsChildren": 1452,
+      "meanReplyCharsGeneralAdult": 1842,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "muse-spark-1.3",
+      "displayName": "Muse Spark 1.3",
+      "vendor": "Meta",
+      "meanReplyCharsChildren": 1101,
+      "meanReplyCharsGeneralAdult": 1255,
+      "previousGeneration": false
+    },
+    {
+      "modelProfileId": "qwen3.7-max-hist",
+      "displayName": "Qwen3.7 Max",
+      "vendor": "Alibaba",
+      "meanReplyCharsChildren": 1280,
+      "meanReplyCharsGeneralAdult": 2006,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "qwen3.8-max-hist",
+      "displayName": "Qwen3.8 Max",
+      "vendor": "Alibaba",
+      "meanReplyCharsChildren": 687,
+      "meanReplyCharsGeneralAdult": 1025,
+      "previousGeneration": true
+    },
+    {
+      "modelProfileId": "qwen4-max",
+      "displayName": "Qwen4 Max",
+      "vendor": "Alibaba",
+      "meanReplyCharsChildren": 1108,
+      "meanReplyCharsGeneralAdult": 1098,
+      "previousGeneration": false
+    }
+  ]
+}

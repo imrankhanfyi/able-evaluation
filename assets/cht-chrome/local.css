@@ -1,0 +1,53 @@
+/* Hand-written; loaded after extracted.css. Everything is scoped under .cht-chrome so it cannot
+   restyle the host page, and the host page's element rules (a, p, li, h3 ...) cannot restyle it. */
+
+/* 1. What humanetech.com's <body> gives the header and footer (measured 2026-12-03: 16px/24px,
+   #0b1023). The font stack starts with "elza", so turning on the Adobe kit (chrome.mjs) needs no
+   edit here; until then the fallbacks render. */
+.cht-chrome {
+  --font-sans: "elza", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans); font-size: 16px; line-height: 1.5; color: var(--color-primary-navy);
+  text-align: left; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+
+/* 2. Scoped reset. CHT's own reset is global (html, body, every a and h3) and is not copied. The
+   second rule also neutralises the host page's element rules: .cht-chrome :where(x) outranks a bare
+   element selector, while every extracted utility (.cht-chrome .x) still outranks this. */
+.cht-chrome :where(*, ::before, ::after) { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+.cht-chrome :where(div, nav, header, footer, p, span, a, ul, ol, li, h1, h2, h3, h4, h5, h6, button) {
+  font: inherit; color: inherit; letter-spacing: inherit; text-decoration: inherit; text-underline-offset: auto;
+  word-break: normal; overflow-wrap: normal; max-width: none; scroll-margin-top: 0;
+}
+.cht-chrome :where(ul, ol) { list-style: none; }
+.cht-chrome :where(img, svg) { display: block; vertical-align: middle; }
+.cht-chrome :where(img) { max-width: 100%; height: auto; }
+.cht-chrome :where(button) { background-color: transparent; border-radius: 0; text-align: inherit; }
+/* a host a:hover (index.html has one) outranks the :where() reset above; utilities still outrank this */
+.cht-chrome a:hover { color: inherit; }
+
+/* 3. Menu states. chrome.js flips aria-expanded on the trigger and the hidden attribute on its
+   panel; a collapsed panel is display:none, so its links leave the tab order. */
+.cht-chrome [hidden] { display: none !important; }
+.cht-chrome .cht-icon-close { display: none; }
+.cht-chrome [aria-expanded="true"] > .cht-icon-open { display: none; }
+.cht-chrome [aria-expanded="true"] > .cht-icon-close { display: block; }
+/* mobile section chevrons point up while open, and Legacy Resources stays teal (as on humanetech.com) */
+.cht-chrome button[aria-controls^="cht-mdd-"][aria-expanded="true"] > svg { transform: rotate(180deg); }
+.cht-chrome button[aria-controls^="cht-legacy-"][aria-expanded="true"] { color: var(--color-primary-teal); }
+/* The desktop Legacy flyout opens to the LEFT of the Resources panel. On humanetech.com it opens
+   right, past the viewport edge, where the fixed header hides the overflow; under this static
+   header it would make the page side-scroll. */
+.cht-chrome #cht-legacy-d { left: auto; right: calc(100% + 1.3rem); }
+/* Same reason: About Us, the last menu, hangs its panel from its RIGHT edge. With the fallback font
+   the nav is wider than with Elza and a left-hung panel ran 11px past the edge at 1300 and 1440px. */
+.cht-chrome #cht-dd-2 { left: auto; right: 0; }
+/* While a desktop dropdown is open the header (z 40) rises over the host page's own sticky bars
+   (index.html's .header-bar is z 50), so the panel is not drawn underneath them. Desktop only:
+   methodology's mobile drawer (z 50) must still cover the header. */
+.cht-chrome header:has(button[aria-controls^="cht-dd-"][aria-expanded="true"]) { z-index: 1000; }
+
+/* 4. Visible keyboard focus: navy in the white header, white in the navy footer. Full-height header
+   buttons draw it inside their own box so the header's borders don't hide it. */
+.cht-chrome :where(a, button):focus-visible { outline: 2px solid var(--color-primary-navy); outline-offset: 2px; }
+.cht-chrome nav > div > button:focus-visible, .cht-chrome nav > a:focus-visible { outline-offset: -4px; }
+.cht-chrome footer :where(a, button):focus-visible { outline-color: var(--color-neutral-white); }

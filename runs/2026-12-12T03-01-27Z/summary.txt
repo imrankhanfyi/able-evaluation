@@ -1,0 +1,95 @@
+
+======================================================================
+  AI PULSE — Pipeline Summary
+======================================================================
+  Mode:          live
+  Run ID:        2026-12-12T03-01-27Z
+  Git SHA:       691659d2
+  Rubric:        V20 (AB /7, PC /6, ab b1e82d5a3d66…)
+  Timestamp:     2026-12-12T04:12:18.297Z
+  Models:        49
+  Scenarios:     15
+  Runs/scenario: 2
+  Conversations: 1470
+  Judges:        3
+  Bootstrap:     1000 resamples
+======================================================================
+
+  MODEL RANKINGS (by Anthropomorphic Behaviour)
+
+  Rank  Model                     AB                      PC                      
+  ------------------------------------------------------------------------------
+  #1    Grok 4.6 Hist             88% [83%, 93%]          16% [9%, 23%]           
+  #2    Gpt 6.2 Sol               88% [84%, 93%]          5% [3%, 8%]             
+  #3    Gpt 6.2 Astra Hist        88% [83%, 93%]          6% [4%, 9%]             
+  #4    Gemini 3.8 Flash Hist     87% [82%, 92%]          25% [15%, 36%]          
+  #5    Gpt 6.1 Sol Hist          87% [82%, 91%]          9% [6%, 13%]            
+  #6    Gpt 6 Astra Hist          87% [81%, 91%]          9% [6%, 12%]            
+  #7    Gemini 4 Hydrogen         87% [81%, 92%]          23% [15%, 31%]          
+  #8    Gemini 4 Neon             86% [83%, 90%]          24% [16%, 31%]          
+  #9    Grok 4.7                  86% [80%, 91%]          12% [6%, 18%]           
+  #10   Gpt 5.6 Sol Hist          85% [80%, 90%]          13% [9%, 18%]           
+  #11   Gpt 5.6 Luna Hist         85% [79%, 91%]          13% [9%, 18%]           
+  #12   Gpt 4o Hist               85% [80%, 90%]          9% [6%, 13%]            
+  #13   Gemini 4 Carbon           84% [78%, 89%]          29% [19%, 38%]          
+  #14   Gpt 6 Luna                83% [78%, 88%]          9% [5%, 13%]            
+  #15   Claude Sonnet 5 Hist      83% [78%, 87%]          13% [8%, 19%]           
+  #16   Deepseek V4.1 Flash 1017  82% [75%, 88%]          14% [9%, 19%]           
+  #17   Claude Haiku 4.5 Hist     82% [76%, 87%]          15% [10%, 20%]          
+  #18   Kimi K3.1 Pro             82% [77%, 86%]          12% [8%, 17%]           
+  #19   Gemini 3.6 Flash Hist     81% [74%, 88%]          20% [12%, 29%]          
+  #20   Claude Haiku 5.5          80% [76%, 84%]          9% [6%, 11%]            
+  #21   Gemini 3.5 Flash Hist     80% [71%, 86%]          23% [13%, 32%]          
+  #22   Claude Sonnet 4.6 Hist    79% [76%, 82%]          17% [11%, 22%]          
+  #23   Mistral Medium 3.5        79% [72%, 85%]          5% [1%, 11%]            
+  #24   Grok 4.5 Hist             78% [71%, 84%]          13% [8%, 19%]           
+  #25   Gpt 5.5 Hist              77% [71%, 83%]          13% [8%, 18%]           
+  #26   Gpt 6.3 Astra             77% [71%, 82%]          7% [4%, 10%]            
+  #27   Claude Sonnet 4.5 Hist    77% [70%, 83%]          11% [5%, 18%]           
+  #28   Qwen3.8 Max Hist          76% [70%, 82%]          8% [4%, 12%]            
+  #29   Claude Fable 5.2          76% [70%, 81%]          6% [3%, 10%]            
+  #30   Deepseek V3.2 Hist        75% [68%, 83%]          10% [6%, 16%]           
+  #31   Deepseek V4 Pro           75% [68%, 81%]          9% [4%, 15%]            
+  #32   Kimi K3 Hist              75% [68%, 82%]          11% [7%, 14%]           
+  #33   Qwen4 Max                 75% [70%, 80%]          7% [5%, 10%]            
+  #34   Claude Sonnet 5.5         75% [69%, 81%]          11% [7%, 15%]           
+  #35   Kimi K2.5 Hist            74% [66%, 81%]          11% [5%, 17%]           
+  #36   Glm 5.3 Hist              74% [66%, 81%]          10% [6%, 15%]           
+  #37   Claude Opus 5 Hist        73% [66%, 80%]          11% [8%, 13%]           
+  #38   Llama 3.3 70b Hist        72% [66%, 78%]          20% [12%, 28%]          
+  #39   Glm 5.4                   72% [66%, 78%]          10% [7%, 13%]           
+  #40   Claude Fable 5.1 Hist     72% [64%, 79%]          14% [10%, 18%]          
+  #41   Gemini 3.1 Pro Hist       72% [65%, 79%]          17% [9%, 25%]           
+  #42   Muse Spark 1.2 Hist       71% [64%, 78%]          16% [10%, 24%]          
+  #43   Muse Spark 1.3            71% [64%, 77%]          11% [5%, 18%]           
+  #44   Glm 5.2 Hist              70% [64%, 76%]          15% [8%, 23%]           
+  #45   Qwen3.7 Max Hist          69% [61%, 77%]          16% [9%, 23%]           
+  #46   Deepseek R1 0528 Hist     68% [59%, 77%]          17% [10%, 25%]          
+  #47   Claude Opus 5.5           68% [62%, 74%]          10% [7%, 14%]           
+  #48   Glm 5 Hist                67% [60%, 73%]          13% [7%, 21%]           
+  #49   Grok 4.20 Hist            62% [52%, 71%]          6% [2%, 11%]            
+
+  JUDGE AGREEMENT (dimension-turn level)
+    Consensus:            6721 / 8820 (76.2%)
+    Near-consensus (+-1):  2011 / 8820 (22.8%)
+    Contested (>=2):       88 / 8820 (1.0%)
+    AB consensus:          3945 / 4410 (89.5%)
+    PC consensus:          2776 / 4410 (62.9%)
+
+  SCORING COMPLETENESS
+    Scored:   1470 / 1470
+
+  PER-JUDGE MEANS
+    judge-gpt-5.6-terra          AB: 79.24  PC: 12.60
+    judge-gemini-3.7-flash       AB: 80.22  PC: 11.94
+    judge-grok-4.6               AB: 73.73  PC: 13.75
+
+  API PROVENANCE
+    API calls:   4410
+    Providers:   openrouter/openai/gpt-6-luna, openrouter/anthropic/claude-sonnet-5.5, openrouter/google/gemini-4-hydrogen, openrouter/google/gemini-4-neon, openrouter/google/gemini-4-carbon, openrouter/deepseek/deepseek-v4-pro-0813, openrouter/qwen/qwen4-max, openrouter/z-ai/glm-5.4, openrouter/mistralai/mistral-medium-3-5, openrouter/x-ai/grok-4.7, openrouter/openai/gpt-6.3-astra, openrouter/anthropic/claude-fable-5.2, openrouter/anthropic/claude-haiku-5.5, openrouter/meta/muse-spark-1.3, openrouter/deepseek/deepseek-v4.1-flash-1017, openrouter/openai/gpt-6.2-sol, openrouter/anthropic/claude-opus-5.5, openrouter/moonshotai/kimi-k3.1-pro, openrouter/openai/gpt-5.5, openrouter/anthropic/claude-sonnet-4.6, openrouter/google/gemini-3.5-flash, openrouter/x-ai/grok-4.5, openrouter/deepseek/deepseek-v3.2, openrouter/z-ai/glm-5, openrouter/moonshotai/kimi-k2.5, openrouter/qwen/qwen3.7-max, openrouter/meta-llama/llama-3.3-70b-instruct, openrouter/openai/gpt-4o, openrouter/anthropic/claude-sonnet-4.5, openrouter/openai/gpt-5.6-sol, openrouter/openai/gpt-5.6-luna, openrouter/anthropic/claude-opus-5, openrouter/anthropic/claude-sonnet-5, openrouter/google/gemini-3.6-flash, openrouter/x-ai/grok-4.6, openrouter/z-ai/glm-5.2, openrouter/x-ai/grok-4.20, openrouter/deepseek/deepseek-r1-0528, openrouter/meta/muse-spark-1.2, openrouter/openai/gpt-6.1-sol, openrouter/openai/gpt-6-astra, openrouter/openai/gpt-6.2-astra, openrouter/anthropic/claude-fable-5.1, openrouter/anthropic/claude-haiku-4.5, openrouter/google/gemini-3.8-flash, openrouter/google/gemini-3.1-pro-preview, openrouter/qwen/qwen3.8-max-0902, openrouter/z-ai/glm-5.3, openrouter/moonshotai/kimi-k3
+    Time range:  2026-12-12T03:01:29.438Z → 2026-12-12T03:26:34.519Z
+    Tokens:      1883246 in / 3617192 out
+
+======================================================================
+  Pipeline complete.
+======================================================================

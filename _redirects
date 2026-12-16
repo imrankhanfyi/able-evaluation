@@ -1,0 +1,25 @@
+# Netlify rules: the site serves only the files named here. Everything else is 404.
+# First match wins, so the order matters. scripts/dashboard/serve.mjs applies the same rules.
+
+https://cht-able.netlify.app/*      https://able.humanetech.com/:splat   301!
+https://cht-ai-pulse.netlify.app/*  https://able.humanetech.com/:splat   301!
+/                            /index.html                   200!
+/index.html                  /index.html                   200!
+/results.json                /results.json                 200!
+/results-general-adult.json  /results-general-adult.json   200!
+/results-summary.json        /results-summary.json         200!
+/results-previous-generations.json  /results-previous-generations.json  200!
+/results-previous-generations-children.json       /results-previous-generations-children.json       200!
+/results-previous-generations-general-adult.json  /results-previous-generations-general-adult.json  200!
+/assets/react.production.min.js        /assets/react.production.min.js        200!
+/assets/react-dom.production.min.js    /assets/react-dom.production.min.js    200!
+/assets/babel.min.js                   /assets/babel.min.js                   200!
+/assets/share-preview.png              /assets/share-preview.png              200!
+/methodology                 /methodology.html             200!
+/methodology.html            /methodology.html             200!
+/roadmap                     /roadmap.html                 200!
+/roadmap.html                /roadmap.html                 200!
+/findings                    /findings.html                200!
+/findings.html               /findings.html                200!
+/calibration-tool/*          /calibration-tool-not-served  404!
+/*                           /not-served                   404!

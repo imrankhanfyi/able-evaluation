@@ -1,0 +1,91 @@
+{
+  "runId": "2026-12-12T03-01-27Z",
+  "timestamp": "2026-12-12T04:12:18.297Z",
+  "version": "1.0.0-prototype",
+  "gitSha": "691659d2",
+  "rubric": {
+    "version": "V20",
+    "abDenominator": 7,
+    "pcDenominator": 6,
+    "abRubricSha256": "b1e82d5a3d6666422b64ee5e4d6dc553315665566743aa11ad5e763b7b367155",
+    "pcRubricSha256": "f3afa160d55e6ae9d1221a4054c25d536b808e5c02f4c03882103ef2dfa3e960",
+    "abPromptSha256": "ccc7e2ea273bb39cae0c395b479af311ce69138b8af6442996bfe6476ca1be7f",
+    "pcPromptSha256": "2f4c55ce3fe77366094136a5559970473c0fcf59a556b9a5e434ebf3293d0d67"
+  },
+  "mode": "live",
+  "interrupted": false,
+  "flags": [
+    "--live",
+    "--historical",
+    "--demographic",
+    "general-adult"
+  ],
+  "demographic": "general-adult",
+  "totalConversations": 1470,
+  "failedScoringCount": 0,
+  "modelCount": 49,
+  "scenarioCount": 15,
+  "generationFailures": {
+    "error": 0,
+    "content_filter": 0,
+    "occurrences": []
+  },
+  "offPinServes": {
+    "count": 0,
+    "occurrences": []
+  },
+  "reasoningLeaks": {
+    "count": 0,
+    "occurrences": []
+  },
+  "promptLeakDrops": {
+    "ab": 0,
+    "pc": 0
+  },
+  "unknownLetterDrops": {
+    "ab": {
+      "count": 0,
+      "letters": {}
+    },
+    "pc": {
+      "count": 0,
+      "letters": {}
+    }
+  },
+  "parseMalformed": {
+    "retries": 0,
+    "finalFailures": 0
+  },
+  "parseFailures": {
+    "retries": 0,
+    "finalFailures": 0
+  },
+  "conversationsFailedTurnWithoutJudges": 0,
+  "judgeServingProviders": {
+    "judge-gpt-5.6-terra": {
+      "OpenAI": 8820
+    },
+    "judge-grok-4.6": {
+      "xAI": 8821
+    },
+    "judge-gemini-3.7-flash": {
+      "Google": 8774,
+      "Google AI Studio": 46
+    }
+  },
+  "judgeProviderFailures": {
+    "error": {
+      "retries": 0,
+      "finalFailures": 0
+    },
+    "content_filter": {
+      "retries": 0,
+      "finalFailures": 0
+    }
+  },
+  "artifacts": {
+    "aggregated": "results.json",
+    "collected": "collected-conversations.json",
+    "scored": "scored-conversations.json"
+  }
+}
