@@ -4481,9 +4481,20 @@ async function main() {
     } else {
       let missingQuote = 0, sampled = 0;
       for (let i = 0; i < nNonCut; i++) {
-        const differ = await quoteBoxesDiffer(nonCutReplies.nth(i));
+        const reply = nonCutReplies.nth(i);
+        let differ = await quoteBoxesDiffer(reply);
         if (differ === null) continue;
         sampled++;
+        // 2026-12-16: failed 2 of 3 full runs on a busy machine, 1 card of 8, and never again in 8 more;
+        // cause not found. One re-measure after a pause: a mark that is really missing (a CSS rule) is
+        // still missing then, so it still fails. The miss is printed either way, as evidence.
+        if (!differ) {
+          const at = () => reply.evaluate((r) => ({ top: Math.round(r.getBoundingClientRect().top), scrollY: Math.round(scrollY), tail: r.textContent.trim().slice(-30) }));
+          const before = await at();
+          await new Promise((r) => setTimeout(r, 800));
+          differ = await quoteBoxesDiffer(reply);
+          console.log(`  NOTE row14 closing quote not seen at first on ${key} card ${i}; re-measured: ${differ ? 'seen' : 'still missing'} ${JSON.stringify({ before, after: await at() })}`);
+        }
         if (!differ) missingQuote++;
       }
       record(`row14 non-cut replies show a closing quote (pixel difference) — ${key}`,
@@ -4880,7 +4891,8 @@ async function main() {
     const card = document.querySelector('.tab-content').getBoundingClientRect();
     const h1 = document.querySelector('.headline-block h1').getBoundingClientRect();
     const pad = parseFloat(getComputedStyle(document.querySelector('.tab-content')).paddingLeft);
-    return { intro, linksText: links?.textContent.replace(/\s+/g, ' ').trim() || null, blog,
+    const find = links?.querySelector('[data-intro-findings]')?.getAttribute('href') ?? null;
+    return { intro, find, linksText: links?.textContent.replace(/\s+/g, ' ').trim() || null, blog,
       cardW: Math.round(card.width), alignDx: +(h1.left - (card.left + pad)).toFixed(1), vw: innerWidth };
   });
   record('p131 intro is the owner\'s wording (defines AI anthropomorphism; ranks least anthropomorphic highest)',
@@ -4899,9 +4911,9 @@ async function main() {
     hbs.vw <= 640 || (hbs.intro === '16px' && hbs.h1 === '26px' && hbs.links === '14px' && hbs.introColor === 'rgb(28, 25, 23)'), JSON.stringify(hbs));
   // A blog link shows only once its URL is set (owner, 2026-12-16); no placeholder may reach readers.
   const has = (id) => hb.blog.some((b) => b.id === id);
-  const wantRow = ['Read:', has('why') && 'Why is this important? →', 'How ABLE works →', has('building') && 'What we learned building this →'].filter(Boolean).join('');
-  record('p131 "Read:" row: How ABLE works, plus only the blog links that have a URL, in the owner\'s order',
-    (hb.linksText || '').replace(/\s+/g, '') === wantRow.replace(/\s+/g, '') && hb.blog.every((b) => /^https:\/\//.test(b.href || '')),
+  const wantRow = ['Read:', has('why') && 'Why is this important? →', 'How ABLE works →', 'Findings →', has('building') && 'What we learned building this →'].filter(Boolean).join('');
+  record('p131 "Read:" row: How ABLE works and Findings (to findings.html), plus only the blog links that have a URL, in the owner\'s order',
+    (hb.linksText || '').replace(/\s+/g, '') === wantRow.replace(/\s+/g, '') && hb.find === 'findings.html' && hb.blog.every((b) => /^https:\/\//.test(b.href || '')),
     `${hb.linksText} | ${JSON.stringify(hb.blog)}`);
   if (hb.blog.length < 2) console.log(`  NOTE p131 blog links not shown yet (fill BLOG_LINKS when the posts are up): ${['why', 'building'].filter((id) => !has(id)).join(', ')}`);
   record('p131 page column is 1200px at desktop (Pulse 132 note 13) and the headline lines up with the panel content',
@@ -5802,6 +5814,18 @@ async function main() {
         await ip.context().close();
       }
       await shot(mp, `${w}-p138-methodology-top`);
+      // 2026-12-16 (owner): findings.html has the same band and tab strip, with no tab marked current.
+      const mNav = await navOf(mp);
+      await mp.goto(`${BASE}/findings.html`, { waitUntil: 'load', timeout: 30000 });
+      const ft = await mp.evaluate(() => { const band = document.querySelector('[data-able-band]'), cht = document.querySelector('.cht-chrome header');
+        return { bandBg: band ? getComputedStyle(band).backgroundColor : null, afterCht: !!(band && cht && (cht.compareDocumentPosition(band) & Node.DOCUMENT_POSITION_FOLLOWING)),
+          tabs: [...document.querySelectorAll('[data-able-tabs] a')].map((a) => [a.textContent.trim(), a.getAttribute('href')]),
+          current: document.querySelectorAll('[data-able-tabs] [aria-current]').length, strips: document.querySelectorAll('.note').length, sx: document.documentElement.scrollWidth - innerWidth }; });
+      const fNav = await navOf(mp);
+      record(`p145 ${w}: findings.html has the ABLE band and tab strip, placed as on methodology.html, and no yellow back-link strip`,
+        ft.bandBg === 'rgb(30, 42, 94)' && ft.afterCht && JSON.stringify(ft.tabs) === JSON.stringify(WANT_TABS) && ft.current === 0 && ft.strips === 0 && ft.sx <= 0
+          && !!fNav && JSON.stringify(fNav) === JSON.stringify(mNav), JSON.stringify({ ...ft, fNav, mNav }).slice(0, 500));
+      await shot(mp, `${w}-p145-findings-top`);
       await mp.context().close();
     }
   }

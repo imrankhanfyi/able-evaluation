@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mdToHtmlBody, esc } from '../md-lite.mjs';
 import { chromeBlocks } from '../../../assets/cht-chrome/chrome.mjs';
+import { ableNavHtml, ableNavCss } from './able-nav.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const md = readFileSync(join(root, 'docs/reports/findings-public.md'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
@@ -33,8 +34,7 @@ const css = `
           --text-stone:#78716c; --navy:#1e2a5e; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:'Inter', -apple-system, system-ui, sans-serif; background:var(--bg-body); color:var(--text); line-height:1.6; }
-  .note { background:#fff7e6; border-bottom:1px solid #f0d9a8; padding:8px 24px; font-size:13px; color:#7a5a12; }
-  .main { max-width:860px; margin:0 auto; padding:24px; }
+${ableNavCss}  .main { max-width:860px; margin:0 auto; padding:24px; }
   .card { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:32px 40px; margin-bottom:20px; }
   .card h1 { font-size:28px; margin:0 0 12px; color:var(--navy); }
   .card h2 { font-size:22px; margin:0 0 12px; color:var(--navy); }
@@ -46,7 +46,7 @@ const css = `
   .card blockquote { margin:14px 0; padding:2px 16px; border-left:3px solid var(--navy); }
   .card blockquote p { margin:0; }
   .card cite { display:block; font-style:normal; font-size:13px; color:var(--text-stone); margin-top:2px; }
-  .card a, .note a { color:var(--navy); text-underline-offset:2px; }
+  .card a { color:var(--navy); text-underline-offset:2px; }
   .tw { overflow-x:auto; margin:14px 0; }
   .card table { border-collapse:collapse; font-size:14px; width:100%; }
   .card th, .card td { border:1px solid var(--border); padding:7px 11px; text-align:left; vertical-align:top; }
@@ -84,7 +84,7 @@ ${chrome.head}
 </head>
 <body>
 ${chrome.header}
-<div class="note"><a href="index.html">&larr; Back to the ABLE leaderboard</a> &middot; <a href="methodology.html">How ABLE works (methodology)</a></div>
+${ableNavHtml()}
 <div class="main">
 ${body}
 </div>

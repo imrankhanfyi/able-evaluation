@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
 import { mdToHtmlBody, inline, esc } from '../md-lite.mjs';
 import { chromeBlocks } from '../../../assets/cht-chrome/chrome.mjs';
+import { ableNavHtml, ableNavCss } from './able-nav.mjs';
 // CHT's header and footer, from the one canonical source in assets/cht-chrome/ (inlined: the page still fetches nothing)
 const chrome = chromeBlocks();
 
@@ -215,16 +216,7 @@ const sidebarHtml = `<nav class="sidebar" id="sidebar" aria-label="Sections"><di
 // tab strip in place of the two yellow reviewer strips (the back-link/draft note and the provenance
 // strip), and adds no replacement line. The tabs are those of index.html, in its order; each opens
 // its tab there via the hash index.html already reads (parseHash / VALID_TABS).
-const ABLE_TABS = [['Leaderboard', 'index.html'], ['Most anthropomorphic replies', 'index.html#redflags'],
-  ['Least anthropomorphic replies', 'index.html#greenflags'], ['Conversations', 'index.html#conversations'],
-  ['How ABLE works', 'index.html#howitworks'], ['About', 'index.html#about']];
-const ableNavHtml = `<div class="able-band" data-able-band="true"><div>
-<div style="display:flex;align-items:baseline;flex-wrap:wrap;column-gap:12px"><a class="brand" href="index.html" aria-label="ABLE — go to leaderboard">ABLE</a><span class="brand-expansion"><strong>A</strong>nthropomorphic <strong>B</strong>ehavior in <strong>L</strong>LM <strong>E</strong>valuation</span></div>
-</div></div>
-<div class="able-nav-wrap"><nav class="tab-nav" data-able-tabs="true" aria-label="ABLE">
-${ABLE_TABS.map(([t, h]) => `<a class="tab-button" href="${h}">${esc(t)}</a>`).join('\n')}
-<a class="tab-link active" href="methodology.html" aria-current="page">Full methodology &rarr;</a>
-</nav></div>`;
+const navHtml = ableNavHtml({ current: 'methodology' });
 
 const overview = sections.find((s) => s.isOverview);
 const rest = sections.filter((s) => !s.isOverview);
@@ -257,35 +249,7 @@ const html = `<!doctype html>
      index.html (.header-bar, .tab-nav/.tab-button/.tab-link and their 1000/860/640/480px rules) so the
      page has the site's navigation. The band is not sticky here: this page defines no --banner-h and
      its sidebar is the sticky element. Tabs are links back into index.html (#<tab> opens that tab). */
-  .able-band { background:var(--navy); padding:11px 40px; display:flex; justify-content:space-between; align-items:center; }
-  .able-band .brand { font-size:25px; font-weight:900; color:#fff; letter-spacing:-0.3px; text-decoration:none; line-height:normal; }
-  .able-band .brand-expansion { font-size:12px; color:rgba(255,255,255,0.75); letter-spacing:0.2px; }
-  .able-band .brand-expansion strong { color:inherit; }
-  .able-nav-wrap { max-width:1248px; margin:0 auto; padding:0 24px; }
-  .tab-nav { background:#eeece7; border-bottom:2px solid var(--border); padding:0 24px; display:flex; gap:0; max-width:1200px; margin:0 auto; }
-  .tab-button, .tab-link { font-size:13px; font-family:'Inter', -apple-system, system-ui, sans-serif; padding:10px 20px; text-decoration:none; display:inline-block; }
-  .tab-button { color:#736d68; border-bottom:2px solid transparent; margin-bottom:-2px; font-weight:500; }
-  .tab-button:hover { color:var(--text); }
-  .tab-link { font-weight:500; flex-shrink:0; white-space:nowrap; margin-left:auto; color:var(--navy); font-style:italic; border-left:1px solid var(--border); }
-  .tab-link:hover { text-decoration:underline; }
-  .tab-link.active { font-weight:600; border-bottom:2px solid var(--navy); margin-bottom:-2px; }
-  .tab-button:focus-visible, .tab-link:focus-visible { outline:2px solid var(--navy); outline-offset:-2px; }
-  @media (max-width:1024px) { .tab-button { flex:auto; } }
-  @media (min-width:641px) and (max-width:1000px) { .tab-button, .tab-link { padding-left:12px; padding-right:12px; } }
-  @media (min-width:641px) and (max-width:860px) { .tab-nav { flex-wrap:wrap; } .tab-button { flex:0 0 auto !important; white-space:nowrap; } .tab-link { flex:1 1 100%; text-align:right; margin-left:0; border-left:none; border-top:1px solid var(--border); padding-top:8px; padding-bottom:8px; } }
-  @media (max-width:640px) {
-    .able-band { padding:10px 20px; flex-wrap:wrap; gap:4px 12px; }
-    .able-band .brand-expansion { font-size:10.5px; letter-spacing:0; }
-    .tab-nav { padding:0 12px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
-    .tab-nav::-webkit-scrollbar { display:none; }
-    .tab-button { padding:10px 12px; flex:0 0 auto; white-space:nowrap; }
-  }
-  @media (max-width:480px) {
-    .tab-nav { flex-wrap:wrap; overflow-x:visible; }
-    .tab-button { flex:1 1 33%; text-align:center; padding:10px 6px; white-space:normal; line-height:1.25; }
-    .tab-link { flex:1 1 100%; text-align:center; padding:8px 6px; margin-left:0; border-left:none; border-top:1px solid var(--border); }
-  }
-  .note { background:#fff7e6; border-bottom:1px solid #f0d9a8; padding:8px 24px; font-size:13px; color:#7a5a12; }
+${ableNavCss}  .note { background:#fff7e6; border-bottom:1px solid #f0d9a8; padding:8px 24px; font-size:13px; color:#7a5a12; }
   .prov { background:#fff7e6; border-bottom:1px solid #f0d9a8; padding:6px 24px; font-size:12.5px; color:#7a5a12; }
   .prov code { background:#fdf0d0; }
   .layout { max-width:1240px; margin:0 auto; padding:24px; display:grid; grid-template-columns:240px minmax(0,1fr); gap:28px; align-items:start; }
@@ -398,7 +362,7 @@ ${chrome.head}
 <body>
 ${chrome.header}
 ${PUBLISH
-  ? ableNavHtml
+  ? navHtml
   : `<div class="note">Preview of how the methodology could look as a page on the site. Its placement in the dashboard's "How ABLE works" tab is not decided yet. Built from <code>docs/reports/methodology-public.md</code> at ${esc(sha)}.</div>\n${provHtml}`}
 <div class="page"><!-- holds the sticky Contents button, so it stops sticking where the CHT footer starts -->
 <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar">&#9776; Contents</button>
