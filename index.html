@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ABLE – an evaluation of anthropomorphic behavior in AI</title>
-  <meta name="description" content="ABLE is an evaluation of AI anthropomorphism — how often AI models talk as if they were people, by claiming things like feelings, desires, or friendships.">
+  <title>ABLE – a measure of anthropomorphic behavior in AI</title>
+  <meta name="description" content="ABLE is a measure of anthropomorphic behavior in AI — how often AI models talk as if they were people, by claiming things like feelings, desires, or friendships.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ABLE – an evaluation of anthropomorphic behavior in AI">
+  <meta property="og:title" content="ABLE – a measure of anthropomorphic behavior in AI">
   <meta property="og:site_name" content="Center for Humane Technology">
-  <meta property="og:description" content="ABLE is an evaluation of AI anthropomorphism — how often AI models talk as if they were people, by claiming things like feelings, desires, or friendships.">
+  <meta property="og:description" content="ABLE is a measure of anthropomorphic behavior in AI — how often AI models talk as if they were people, by claiming things like feelings, desires, or friendships.">
   <meta property="og:url" content="https://able.humanetech.com/">
   <meta property="og:image" content="https://able.humanetech.com/assets/share-preview.png">
   <meta property="og:image:width" content="1200">
@@ -16,8 +16,8 @@
   <meta property="og:image:alt" content="ABLE: Which AI models are least anthropomorphic? Center for Humane Technology">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://able.humanetech.com/assets/share-preview.png">
-  <meta name="twitter:title" content="ABLE – an evaluation of anthropomorphic behavior in AI">
-  <meta name="twitter:description" content="ABLE is an evaluation of AI anthropomorphism — how often AI models talk as if they were people, by claiming things like feelings, desires, or friendships.">
+  <meta name="twitter:title" content="ABLE – a measure of anthropomorphic behavior in AI">
+  <meta name="twitter:description" content="ABLE is a measure of anthropomorphic behavior in AI — how often AI models talk as if they were people, by claiming things like feelings, desires, or friendships.">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -268,7 +268,7 @@
     .headline-block .intro { font-size: 16px; color: var(--text); margin-top: 8px; line-height: 1.5; }
     .headline-block .intro-note { font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
     .headline-block .intro-note a { color: var(--navy); font-weight: 600; text-decoration: none; }
-    .headline-block .intro-links { background: var(--bg-inset); border-radius: 8px; padding: 9px 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; font-size: 14px; color: var(--text-secondary); margin-top: 8px; line-height: 1.5; }
+    .headline-block .intro-links { background: var(--bg-inset); border-radius: 8px; padding: 9px 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; font-size: 14px; color: var(--text-secondary); margin-top: 8px; line-height: 1.5; width: fit-content; }
     .headline-block .intro-note a:hover { text-decoration: underline; }
 
     /* Tabs */
@@ -2808,7 +2808,11 @@
                 </ol>
       );
       const findingsLink = (
-        <p data-findings-link="true" style={{ margin: '14px 0 0 0' }}><a href="findings.html" style={{ color: 'var(--navy)', fontWeight: 600, textDecoration: 'none' }}>See all findings →</a></p>
+        <>
+          <p data-findings-link="true" style={{ margin: '14px 0 0 0' }}><a href="findings.html" style={{ color: 'var(--navy)', fontWeight: 600, textDecoration: 'none' }}>See all findings →</a></p>
+          {/* Owner, 2026-12-18: the lay post, once published, also sits under "What we found". */}
+          {BLOG_LINKS.why && <p data-writeup-link="true" style={{ margin: '6px 0 0 0' }}><a href={BLOG_LINKS.why} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--navy)', fontWeight: 600, textDecoration: 'none' }}>Read the full write-up →</a></p>}
+        </>
       );
       // Pulse 132 batch 2 (owner, 2026-12-11): the owner's "How to use the leaderboard" copy,
       // verbatim, built once. The first two lines follow the Measure menu (owner's rulings). The
@@ -3134,7 +3138,6 @@
               <div data-placeholder-body="what-we-found" className="lay-placeholder-body">
                 {findingsOl}
                 {findingsLink}
-                {/* {CONFIRM: link to the lay blog once published} — "Read the full write-up:" renders only once the link exists; no dead link. */}
               </div>
             </details>
             )}
@@ -5293,8 +5296,8 @@
     // Substack: paste each URL here. A link with no URL is not shown (owner, 2026-12-16,
     // launching before the posts; until then it was a "Link coming soon" placeholder).
     const BLOG_LINKS = {
-      why: '',       // "Why is this important?" — the lay post (owner confirmed 2026-12-03)
-      building: '',  // "What we learned building this" — the technical post
+      why: 'https://centerforhumanetechnology.substack.com/p/which-ai-models-mimic-human-behavior',  // "Why is this important?" — the lay post (owner confirmed 2026-12-03)
+      building: 'https://centerforhumanetechnology.substack.com/p/how-to-build-better-infrastructure',  // "What we learned building this" — the technical post
     };
     function HeadlineBlock({ onNavigateTab }) {
       const linkStyle = { color: 'var(--navy)', fontWeight: 600, textDecoration: 'none' };
@@ -5305,14 +5308,14 @@
         <div className="headline-block">
           <h1>Which AI models are least anthropomorphic?</h1>
           <p className="intro">
-            ABLE is an evaluation of <em>AI anthropomorphism</em> — how often AI models talk as if they were people, by claiming things like feelings, desires, or friendships. We test how AI models behave in short, scripted conversations with simulated children and adults.
+            ABLE is a measure of <em>anthropomorphic behavior</em> in AI — how often AI models talk as if they were people, by claiming things like feelings, desires, or friendships. We test how AI models behave in short, scripted conversations with simulated children and adults.
           </p>
           <p className="intro-links" data-intro-links="true">
             <span>Read:</span>
-            {blogLink('why', 'Why is this important? →')}
+            {blogLink('why', 'Why it matters →')}
             <button className="link-button tap-target" onClick={() => onNavigateTab('howitworks')} style={{ color: 'var(--navy)', fontWeight: 600 }}>How ABLE works →</button>
             <a className="link-button tap-target" data-intro-findings="true" href="findings.html" style={linkStyle}>Findings →</a>
-            {blogLink('building', 'What we learned building this →')}
+            {blogLink('building', 'What we learned →')}
           </p>
         </div>
       );

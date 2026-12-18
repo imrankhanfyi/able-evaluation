@@ -1,6 +1,6 @@
 # ABLE: Anthropomorphic Behavior in LLM Evaluation
 
-ABLE is an evaluation of AI anthropomorphism — how often AI models talk as if they were people, by claiming things like feelings, desires, or friendships.
+ABLE is a measure of anthropomorphic behavior in AI — how often AI models talk as if they were people, by claiming things like feelings, desires, or friendships.
 
 - **Live site:** https://able.humanetech.com
 - **Methodology:** https://able.humanetech.com/methodology (the same text is in

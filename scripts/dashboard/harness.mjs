@@ -2540,7 +2540,7 @@ async function rowP132b2() {
       st.caveatTitle === 'Caveats' && st.caveatLis === 4 && JSON.stringify(st.caveats) === JSON.stringify(CAV) && cavHref === 'methodology.html#9-limitations', JSON.stringify(st.caveats).slice(0, 200) + ' ' + cavHref);
     record(`p132 batch2 ${w}: the old "Things to know" box and its computed/old sentences are gone`, st.oldBox === 0 && !st.oldText && st.placeholdersOld === 0, `box ${st.oldBox}, old text ${st.oldText}, old placeholders ${st.placeholdersOld}`);
     record(`p132 round 3 ${w}: the intro is the owner's verbatim copy, no bracketed placeholder`,
-      st.intro === 'ABLE is an evaluation of AI anthropomorphism — how often AI models talk as if they were people, by claiming things like feelings, desires, or friendships. We test how AI models behave in short, scripted conversations with simulated children and adults.' && st.introPh.length === 0, st.intro);
+      st.intro === 'ABLE is a measure of anthropomorphic behavior in AI — how often AI models talk as if they were people, by claiming things like feelings, desires, or friendships. We test how AI models behave in short, scripted conversations with simulated children and adults.' && st.introPh.length === 0, st.intro);
     if (w >= 1200) {
       record(`p132 round 3 ${w}: side panel cards run How to use the leaderboard, then What we found (owner moved it back on top)`, st.nPanel === 1 && st.panelCards.join('|') === 'read:How to use the leaderboard|found:What we found', st.panelCards.join('|'));
     } else {
@@ -3567,10 +3567,12 @@ async function rowP139() {
   await a.goto(`${BASE}/index.html`, { waitUntil: 'load', timeout: 30000 });
   const md = await a.evaluate(() => { const c = (q) => document.querySelector(q)?.content ?? null;
     return { t: [document.title, c('meta[property="og:title"]'), c('meta[name="twitter:title"]')], d: [c('meta[name="description"]'), c('meta[property="og:description"]'), c('meta[name="twitter:description"]')] }; });
-  record('p141 homepage title and one-line description are the same for search and link previews', !!md.d[0] && /anthropomorphi/.test(md.t[0]) && /evaluation/.test(md.t[0]) && [md.t, md.d].every((x) => x.every((y) => y === x[0])), JSON.stringify(md));
+  record('p141 homepage title and one-line description are the same for search and link previews', !!md.d[0] && /anthropomorphi/.test(md.t[0]) && /a measure of/.test(md.t[0]) && [md.t, md.d].every((x) => x.every((y) => y === x[0])), JSON.stringify(md));
   await a.waitForSelector('[data-findings-link="true"] a', { state: 'attached', timeout: 15000 }).catch(() => {});
   const fl = await a.evaluate(() => [...document.querySelectorAll('[data-findings-link="true"] a')].map((e) => [e.getAttribute('href'), !!e.closest('[data-placeholder="what-we-found"]')]));
   record('p142 the "What we found" box links to the findings page, once', JSON.stringify(fl) === JSON.stringify([['findings.html', true]]), JSON.stringify(fl));
+  const wl = await a.evaluate(() => [...document.querySelectorAll('[data-writeup-link="true"] a')].map((e) => [e.getAttribute('href'), e.textContent, !!e.closest('[data-placeholder="what-we-found"]')]));
+  record('p146 the "What we found" box links to the lay write-up, once', JSON.stringify(wl) === JSON.stringify([['https://centerforhumanetechnology.substack.com/p/which-ai-models-mimic-human-behavior', 'Read the full write-up →', true]]), JSON.stringify(wl));
   const share = [];
   for (const path of ['index.html', 'methodology.html', 'roadmap.html', 'findings.html']) {
     await a.goto(`${BASE}/${path}`, { waitUntil: 'load', timeout: 30000 });
@@ -4899,19 +4901,20 @@ async function main() {
     // Pulse 132 batch 2 (owner, 2026-12-11): back to two sentences, one bracketed insertion at the end of the first.
     // Round 3 item 7 (owner, 2026-12-11): the owner's verbatim copy replaced the bracketed insertion.
     // Pulse 138 note 9 (owner, 2026-12-14): the first sentence reworded.
-    hb.intro.startsWith('ABLE is an evaluation of AI anthropomorphism — how often AI models talk as if they were people, by claiming things like feelings, desires, or friendships.')
+    hb.intro.startsWith('ABLE is a measure of anthropomorphic behavior in AI — how often AI models talk as if they were people, by claiming things like feelings, desires, or friendships.')
       && hb.intro.includes('We test how AI models behave in short, scripted conversations with simulated children and adults.') && !/leaderboard ranks/.test(hb.intro),
     hb.intro.slice(-160));
   // Round 3 item 6: the "Read:" line has a subtle tint, padding and rounded corners.
-  const rl = await page.evaluate(() => { const e = document.querySelector('[data-intro-links]'); const g = getComputedStyle(e); const i = document.querySelector('.headline-block .intro').getBoundingClientRect(); const r = e.getBoundingClientRect(); return { bg: g.backgroundColor, pad: g.paddingTop + ' ' + g.paddingLeft, rad: g.borderTopLeftRadius, w: Math.round(r.width), introW: Math.round(i.width) }; });
-  record('p132 round 3 item 6: the "Read:" line has a light tint, 8-10px / 14px padding, rounded corners, and the intro column width', rl.bg === 'rgb(238, 236, 231)' && rl.pad === '9px 14px' && parseFloat(rl.rad) >= 6 && Math.abs(rl.w - rl.introW) <= 1, JSON.stringify(rl));
+  const rl = await page.evaluate(() => { const e = document.querySelector('[data-intro-links]'); const g = getComputedStyle(e); const i = document.querySelector('.headline-block .intro').getBoundingClientRect(); const r = e.getBoundingClientRect(); return { bg: g.backgroundColor, pad: g.paddingTop + ' ' + g.paddingLeft, rad: g.borderTopLeftRadius, w: Math.round(r.width), introW: Math.round(i.width), tops: [...e.children].map((c) => Math.round(c.getBoundingClientRect().top)) }; });
+  // Owner, 2026-12-18 (Pulse 146): the box fits its links on one line instead of spanning the intro column.
+  record('p146 the "Read:" line has a light tint, 9px / 14px padding, rounded corners, fits its links on one line and is narrower than the intro', rl.bg === 'rgb(238, 236, 231)' && rl.pad === '9px 14px' && parseFloat(rl.rad) >= 6 && rl.w < rl.introW - 20 && Math.max(...rl.tops) - Math.min(...rl.tops) < 10, JSON.stringify(rl));
   // p131 round 7: the intro is larger and near-black; the "Read:" row is 14px.
   const hbs = await page.evaluate(() => { const g = (s) => { const e = document.querySelector(s); return e ? getComputedStyle(e) : null; }; const i = g('.headline-block .intro'), h = g('.headline-block h1'), l = g('.headline-block .intro-links'); return { intro: i && i.fontSize, introColor: i && i.color, h1: h && h.fontSize, links: l && l.fontSize, vw: innerWidth }; });
   record('p131 round 7: intro 16px near-black, h1 26px, Read row 14px (desktop)',
     hbs.vw <= 640 || (hbs.intro === '16px' && hbs.h1 === '26px' && hbs.links === '14px' && hbs.introColor === 'rgb(28, 25, 23)'), JSON.stringify(hbs));
   // A blog link shows only once its URL is set (owner, 2026-12-16); no placeholder may reach readers.
   const has = (id) => hb.blog.some((b) => b.id === id);
-  const wantRow = ['Read:', has('why') && 'Why is this important? →', 'How ABLE works →', 'Findings →', has('building') && 'What we learned building this →'].filter(Boolean).join('');
+  const wantRow = ['Read:', has('why') && 'Why it matters →', 'How ABLE works →', 'Findings →', has('building') && 'What we learned →'].filter(Boolean).join('');
   record('p131 "Read:" row: How ABLE works and Findings (to findings.html), plus only the blog links that have a URL, in the owner\'s order',
     (hb.linksText || '').replace(/\s+/g, '') === wantRow.replace(/\s+/g, '') && hb.find === 'findings.html' && hb.blog.every((b) => /^https:\/\//.test(b.href || '')),
     `${hb.linksText} | ${JSON.stringify(hb.blog)}`);
