@@ -60,12 +60,12 @@ const html = `<!doctype html>
 <meta property="og:site_name" content="Center for Humane Technology">
 <meta property="og:description" content="Open questions and possible improvements for a future version of ABLE, an evaluation of anthropomorphic behavior in AI models.">
 <meta property="og:url" content="https://able.humanetech.com/roadmap">
-<meta property="og:image" content="https://able.humanetech.com/assets/share-preview.png">
+<meta property="og:image" content="https://able.humanetech.com/assets/share-preview.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ABLE: Which AI models are least anthropomorphic? Center for Humane Technology">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://able.humanetech.com/assets/share-preview.png">
+<meta name="twitter:image" content="https://able.humanetech.com/assets/share-preview.png?v=2">
 <style>${css}</style>
 ${chrome.head}
 </head>

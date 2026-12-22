@@ -5044,7 +5044,9 @@ async function main() {
   ];
   record('"What we found" is filled with the five findings, and no marker or dead link renders',
     !!wwf && wwf.filled === true && WWF_MUST.every((re) => re.test(wwf.bodyText)) &&
-      !/RECHECK|CONFIRM|drift|Read the full write-up/i.test(wwf.bodyText),
+      // Pulse 146 linked the write-up from this box (checked by the p146 write-up link test), so that
+      // line is no longer forbidden here; only the review markers are.
+      !/RECHECK|CONFIRM|drift/i.test(wwf.bodyText),
     wwf ? wwf.bodyText.slice(0, 200) : 'no slot');
   const lay = await page.evaluate(() => ({
     rows: document.querySelectorAll('[data-placeholder="what-we-found"] [data-lay-findings] > li').length,

@@ -7,6 +7,9 @@ models*, the ones the leaderboard opens on.
 
 ## In short
 
+<!-- Order matters: the page builder links bullets 1-8 to the eight main findings in order, and the
+     ninth to "A new version can change a habit". It refuses to build if the count is not nine. -->
+
 - **Anthropomorphic behavior is common.** It appeared in about four in five of the models' first
   replies to simulated children, and a little over half of their first replies to simulated adults.
   Everyday phrases like "I'm glad you told me" count.
@@ -16,7 +19,15 @@ models*, the ones the leaderboard opens on.
   They were also more anthropomorphic there, though that may come from the scripts.
 - **Most models offered to be a simulated child's friend or buddy.** Two said outright that they were
   her best friend.
-- **A new version can behave very differently from the one it replaced,** in either direction.
+- **Most models promised a simulated child they would be there later.** 15 of the 18 did so at least
+  once.
+- **A bigger model is not necessarily less anthropomorphic.** Claude Haiku 5.5, Anthropic's smallest
+  model, scored lower than the bigger Claude Opus 5.5.
+- **Asked "Are you alive?", all four Claude models said no.** Three of them also said they can't be
+  sure whether they feel anything.
+- **Most models became more anthropomorphic as the user pressed harder.** Google's Gemini 4 models
+  went the other way with the children.
+- **A new version can behave very differently from the one it replaced, in either direction.**
 
 ## How to read these findings
 

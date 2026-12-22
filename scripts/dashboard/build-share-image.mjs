@@ -3,7 +3,8 @@
 //   node scripts/dashboard/build-share-image.mjs
 // Carries no names or scores: the chart is illustrative (owner, 2026-12-18), so it does not go
 // stale when results change, and its dot colors follow no real ranking. Needs Chrome, and
-// network access for the Inter font.
+// network access for the Inter font. After changing the picture, bump the `?v=N` on the image URL in
+// the four pages and their builders, or LinkedIn and others keep showing their cached copy.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
